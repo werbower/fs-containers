@@ -21,9 +21,11 @@ const singleRouter = express.Router();
 
 const findByIdMiddleware = async (req, res, next) => {
   const { id } = req.params
-  req.todo = await Todo.findById(id)
-  if (!req.todo) return res.sendStatus(404)
-
+  try {
+    req.todo = await Todo.findById(id)
+  } catch  {
+    if (!req.todo) return res.sendStatus(404)
+  }
   next()
 }
 
@@ -35,12 +37,21 @@ singleRouter.delete('/', async (req, res) => {
 
 /* GET todo. */
 singleRouter.get('/', async (req, res) => {
-  res.sendStatus(405); // Implement this
+  if (req.todo) {
+    res.send(req.todo)
+  }
+  // res.sendStatus(405); // Implement this
 });
 
 /* PUT todo. */
 singleRouter.put('/', async (req, res) => {
-  res.sendStatus(405); // Implement this
+  if (req.todo) {
+    res.send( await Todo.updateOne(req.todo, { $set: {
+      text: req.body.text,
+      done: req.body.done,
+    }}))
+  }
+  // res.sendStatus(405); // Implement this
 });
 
 router.use('/:id', findByIdMiddleware, singleRouter)
