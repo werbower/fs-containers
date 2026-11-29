@@ -1,0 +1,11 @@
+services:
+  backend:
+    container_name: backend-name
+    image: backend-tag
+    build:
+      context: .
+      dockerfile: Dockerfile
+      tags:
+        - backend-tag
+    ports:
+      - 3000:3000
