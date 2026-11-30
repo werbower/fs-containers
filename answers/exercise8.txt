@@ -1,0 +1,74 @@
+docker compose -f docker-compose.dev.yml up -d
+docker exec -it mongo sh
+
+# mongosh -u root -p example
+Current Mongosh Log ID: 6b0d25bbd7b144a3eaab0d6c
+Connecting to:          mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.2
+Using MongoDB:          9.0.8
+Using Mongosh:          2.14.2
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, pseudo-anonymous usage data is collected from interactive and agentic sessions only, and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+------
+   The server generated these startup warnings when booting
+   2026-11-30T07:26:09.491+00:00: Soft rlimits for open file descriptors too low
+   2026-11-30T07:26:09.491+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-11-30T07:26:09.491+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2026-11-30T07:26:09.491+00:00: We suggest setting the contents of sysfsFile to 0.
+   2026-11-30T07:26:09.491+00:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+------
+
+test> show dbs
+admin         100.00 KiB
+config         60.00 KiB
+local          72.00 KiB
+the_database   40.00 KiB
+
+test> use the_database
+switched to db the_database
+
+the_database> show collections
+todos
+
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b0d25105e2a97499667d96b'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b0d25105e2a97499667d96c'),
+    text: 'Learn about containers',
+    done: false
+  }
+]
+
+the_database> db.todos.insertOne({text: "Increase the number of tools in my tool belt", done: false})
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b0d27f1d7b144a3eaab0d6d')
+}
+
+the_database> db.todos.find({})
+[
+  {
+    _id: ObjectId('6b0d25105e2a97499667d96b'),
+    text: 'Write code',
+    done: true
+  },
+  {
+    _id: ObjectId('6b0d25105e2a97499667d96c'),
+    text: 'Learn about containers',
+    done: false
+  },
+  {
+    _id: ObjectId('6b0d27f1d7b144a3eaab0d6d'),
+    text: 'Increase the number of tools in my tool belt',
+    done: false
+  }
+]
