@@ -17,4 +17,6 @@ services:
     ports:
       - 6379:6379
     environment:
-      - REDIS_ARGS=--requirepass the_redis_pass
+      - REDIS_ARGS=--requirepass the_redis_pass --appendonly yes
+    volumes:
+      - ./redis_data:/data
