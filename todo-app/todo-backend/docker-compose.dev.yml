@@ -11,3 +11,10 @@ services:
     volumes:
     - ./mongo/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
     - ./mongo_data:/data/db
+  redis:
+    container_name: my-redis
+    image: redis:8.12-alpine
+    ports:
+      - 6379:6379
+    environment:
+      - REDIS_ARGS=--requirepass the_redis_pass
