@@ -4,6 +4,10 @@ const { REDIS_URL } = require('../util/config')
 let set
 let get
 
+let add
+const addKey = 'added_todos'
+
+
 if (!REDIS_URL) {
   const redisIsDisabled = () => {
     console.log('No REDIS_URL set, Redis is disabled')
@@ -24,9 +28,18 @@ if (!REDIS_URL) {
     
   get = (...args) => client.get(...args)
   set = (...args) => client.set(...args)
+
+  add = (key)=> {
+  redis.get(key).then(val => {
+    console.log(key, val)
+    redis.set(key, +(val||0)+1)
+  })
+}
 }
 
 module.exports = {
+  keys: {addKey},
   get,
   set,
+  add,
 }

@@ -1,3 +1,4 @@
+const redis = require('../redis')
 const express = require('express');
 const { Todo } = require('../mongo')
 const router = express.Router();
@@ -14,6 +15,7 @@ router.post('/', async (req, res) => {
     text: req.body.text,
     done: false
   })
+  redis.add(redis.keys.addKey)
   res.send(todo);
 });
 
@@ -39,6 +41,8 @@ singleRouter.delete('/', async (req, res) => {
 singleRouter.get('/', async (req, res) => {
   if (req.todo) {
     res.send(req.todo)
+
+    
   }
   // res.sendStatus(405); // Implement this
 });
