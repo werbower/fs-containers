@@ -30,9 +30,10 @@ if (!REDIS_URL) {
   set = (...args) => client.set(...args)
 
   add = (key)=> {
-  redis.get(key).then(val => {
-    console.log(key, val)
-    redis.set(key, +(val||0)+1)
+  client.get(key).then(val => {
+    const newVal = +(val||0)+1
+    console.log(`radis key = ${key}; val = ${newVal}`)
+    client.set(key, newVal)
   })
 }
 }

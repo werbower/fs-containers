@@ -1,0 +1,11 @@
+
+# GET http://localhost:3000/statistics
+
+
+POST http://localhost:3000/todos 
+content-type: application/json
+
+{
+    "text": "the example to test a cache from redis",
+    "done": false
+}
