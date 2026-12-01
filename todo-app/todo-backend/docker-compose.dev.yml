@@ -20,3 +20,17 @@ services:
       - REDIS_ARGS=--requirepass the_redis_pass --appendonly yes
     volumes:
       - ./redis_data:/data
+  
+  server:
+    image: hello-backend
+    container_name: hello-backend
+    build:
+      context: .
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./:/usr/src/app
+    ports:
+      - 3000:3000
+    environment:
+      - MONGO_URL=mongodb://root:example@mongo:27017/the_database?authSource=admin
+      - REDIS_URL=redis://default:the_redis_pass@redis:6379/0
