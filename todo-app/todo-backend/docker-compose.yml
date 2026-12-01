@@ -7,5 +7,8 @@ services:
       dockerfile: Dockerfile
       tags:
         - backend-tag
+    environment:
+      - MONGO_URL=mongodb://root:example@localhost:3456/the_database?authSource=admin
+      - REDIS_URL=redis://default:the_redis_pass@localhost:6379/0
     ports:
       - 3000:3000
