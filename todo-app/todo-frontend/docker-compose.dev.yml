@@ -9,3 +9,14 @@ services:
     ports:
       - 5173:5173
     container_name: hello-front-end
+
+  nginx:
+    container_name: reverse-proxy
+    depends_on:
+      - app #wait for the frontend
+    image: nginx:1.29
+    volumes:
+      - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
+    ports:
+      - 8080:80
+    

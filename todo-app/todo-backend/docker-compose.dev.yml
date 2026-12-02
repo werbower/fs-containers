@@ -29,8 +29,7 @@ services:
       dockerfile: dev.Dockerfile
     volumes:
       - ./:/usr/src/app
+      - /usr/src/app/node_modules
     ports:
       - 3000:3000
-    environment:
-      - MONGO_URL=mongodb://root:example@mongo:27017/the_database?authSource=admin
-      - REDIS_URL=redis://default:the_redis_pass@redis:6379/0
+    
