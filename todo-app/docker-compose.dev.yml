@@ -1,4 +1,38 @@
 services:
+  mongo:
+    container_name: mongo
+    image: mongo
+    ports:
+      - 3456:27017
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: example
+      MONGO_INITDB_DATABASE: the_database
+    volumes:
+    - ./todo-backend/mongo/mongo-init.js:/docker-entrypoint-initdb.d/mongo-init.js
+    - ./todo-backend/mongo_data:/data/db
+  redis:
+    container_name: my-redis
+    image: redis:8.12-alpine
+    ports:
+      - 6379:6379
+    environment:
+      - REDIS_ARGS=--requirepass the_redis_pass --appendonly yes
+    volumes:
+      - ./todo-backend/redis_data:/data
+  
+  server:
+    image: hello-backend
+    container_name: hello-backend
+    build:
+      context: ./todo-backend
+      dockerfile: dev.Dockerfile
+    volumes:
+      - ./todo-backend:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - 3000:3000
+
   app:
     image: hello-front-end
     build:
@@ -15,10 +49,12 @@ services:
   nginx:
     container_name: reverse-proxy
     depends_on:
-      - app #wait for the frontend
+      - app #wait for the app
+      - server
     image: nginx:1.29
     volumes:
       - ./nginx.dev.conf:/etc/nginx/nginx.conf:ro
     ports:
       - 8080:80
+    
     
