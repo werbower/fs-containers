@@ -50,10 +50,10 @@ singleRouter.get('/', async (req, res) => {
 /* PUT todo. */
 singleRouter.put('/', async (req, res) => {
   if (req.todo) {
-    res.send( await Todo.updateOne(req.todo, { $set: {
+    res.send( await Todo.findOneAndUpdate({_id: req.todo._id}, {
       text: req.body.text,
       done: req.body.done,
-    }}))
+    }, {new: true}))
   }
   // res.sendStatus(405); // Implement this
 });
