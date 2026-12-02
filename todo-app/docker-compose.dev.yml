@@ -2,8 +2,7 @@ services:
   mongo:
     container_name: mongo
     image: mongo
-    ports:
-      - 3456:27017
+    
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
       MONGO_INITDB_ROOT_PASSWORD: example
@@ -14,8 +13,7 @@ services:
   redis:
     container_name: my-redis
     image: redis:8.12-alpine
-    ports:
-      - 6379:6379
+    
     environment:
       - REDIS_ARGS=--requirepass the_redis_pass --appendonly yes
     volumes:
@@ -30,8 +28,7 @@ services:
     volumes:
       - ./todo-backend:/usr/src/app
       - /usr/src/app/node_modules
-    ports:
-      - 3000:3000
+    
 
   app:
     image: hello-front-end
@@ -42,8 +39,7 @@ services:
     volumes:
       - ./todo-frontend:/usr/src/app
       - /usr/src/app/node_modules
-    ports:
-      - 5173:5173
+    
     container_name: hello-front-end
 
   nginx:
